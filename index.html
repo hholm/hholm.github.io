@@ -10,11 +10,23 @@
 	<title>Henry Holm</title>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="assets/css/main.css" />
 	<noscript>
 		<link rel="stylesheet" href="assets/css/noscript.css" />
 	</noscript>
 	<style>
+		body, input, select, textarea,
+		h1, h2, h3, h4, h5, h6,
+		.button, button {
+			font-family: "Lora", Georgia, serif !important;
+		}
+		h1, h2, h3, h4, h5, h6, .button, button {
+			letter-spacing: normal !important;
+			text-transform: none !important;
+		}
 		section.wrapper.style1.align-center {
   			padding-top: 2rem;
 		}
@@ -72,6 +84,89 @@
 			margin-right: 2.5%;
 		}
 
+		/* Left-justify everything */
+		.align-center,
+		section.wrapper.style1.align-center,
+		footer.wrapper.style1.align-center {
+			text-align: left !important;
+		}
+
+		ul.actions,
+		ul.actions.align-center {
+			justify-content: flex-start !important;
+		}
+
+		.gallery article .caption {
+			text-align: left !important;
+		}
+
+		/* Keep left-aligned text from touching the screen edge */
+		section.wrapper.style1,
+		footer.wrapper.style1 {
+			padding-left: 2.5rem;
+			padding-right: 2.5rem;
+		}
+
+		/* ---------- Intro banner sizing ---------- */
+
+		/* Size the banner by its content instead of the theme's fixed heights */
+		.banner,
+		.banner.large {
+			min-height: 0 !important;
+			height: auto !important;
+		}
+
+		/* Compact content so the banner stays short */
+		.banner .content {
+			padding: 2rem 2.5rem !important;
+		}
+
+		.banner .content p {
+			font-size: clamp(0.85rem, 1.6vh, 1rem);
+			line-height: 1.6;
+			margin-bottom: 1rem;
+		}
+
+		.banner .content h2 {
+			font-size: clamp(1.5rem, 4vh, 2.25rem);
+			margin-bottom: 0.5rem;
+		}
+
+		.banner .content h4 {
+			margin-bottom: 1rem;
+		}
+
+		/* Constrain the headshot and keep the face in frame */
+		.banner .image {
+			background-position: center top !important;
+		}
+
+		/* 70:30 text-to-photo split (side-by-side landscape layout only) */
+		@media screen and (orientation: landscape) {
+			.banner.style1 .content {
+				width: 70%;
+				max-width: none;
+				margin: 0;
+			}
+
+			.banner.style1 .image {
+				width: 32%;
+			}
+		}
+
+		/* Hard cap at 60% of window height, large landscape windows only.
+		   Smaller windows size to their content so the bio is never cropped. */
+		@media screen and (min-width: 1281px) and (orientation: landscape) {
+			.banner,
+			.banner.large {
+				max-height: 60vh;
+				overflow: hidden;
+			}
+
+			.banner .image {
+				max-height: 60vh;
+			}
+		}
 	</style>
 </head>
 
@@ -81,9 +176,9 @@
 		<!-- style="background-image: url('images/background3.jpg')"-->
 		<!-- Intro -->
 		<div style="background-image: url('images/background5.jpg')">
-			<section class="banner style3 content-align-left image-position-left onload-image-fade-in onload-content-fade-right">
+			<section class="banner style1 large content-align-left image-position-left onload-image-fade-in onload-content-fade-right">
 				<div class="content">
-					<h2 style="color:white"><b style="color:white">Henry C. Holm</b></h2>
+					<h2 style="color:white"><b style="color:white">Henry C. Holm, PhD</b></h2>
 					<h4 style="color:white">Oceanography &nbsp • &nbsp Biogeochemistry &nbsp • &nbsp Bioinfomatics</h4>
 					<p style="color:white">
 						Hello! I am an early career ocean scientist with an interest in microorganisms and how they shape our environment.
@@ -107,19 +202,31 @@
 			</section>
 		</div>
 		<!-- Gallery -->
-		<section class="wrapper style1 align-center">
-			<h3>Research Highlights and News</h3>
-			<p>See some recent highlights, news articles, and things I am working on below.</p>
+		
+			<!-- <h3>Research Highlights and News</h3> -->
+			<!--<p>See some recent highlights, news articles, and things I am working on below.</p> -->
 		<div class="gallery style2 medium lightbox onscroll-fade-in">
+			<article>
+				<a href="images/ehux.jpg" class="image">
+					<img src="images/ehux.jpg" alt="" />
+				</a>
+				<div class="caption">
+					<h3>Future Ocean Conditions in Culture Expirements</h3>
+					<p>Can we use ocean model projections to aid lab experiments? My new pre-print dives in.</p>
+					<ul class="actions fixed">
+						<li><a href="https://eartharxiv.org/repository/view/15546/" class="button small"><span class="label">Pre-Print</span></a></li>
+					</ul>
+				</div>
+			</article>
 			<article>
 				<a href="images/chrom1.png" class="image">
 					<img src="images/chrom1.png" alt="" />
 				</a>
 				<div class="caption">
-					<h3>Sinking Carbon Pre-Print</h3>
-					<p>My new pre-print focusing on lipids in sinking carbon from NASA/NSF EXPORTS is out now.</p>
+					<h3>Lipids in Sinking Material</h3>
+					<p>My new paper focusing on lipids in sinking carbon from NASA/NSF EXPORTS is out now.</p>
 					<ul class="actions fixed">
-						<li><a href="https://eartharxiv.org/repository/view/13938/" class="button small"><span class="label">Pre-Print</span></a></li>
+						<li><a href="https://doi.org/10.1016/j.orggeochem.2026.105346" class="button small"><span class="label">Journal Article</span></a></li>
 					</ul>
 				</div>
 			</article>
@@ -187,7 +294,7 @@
 				</div>
 			</article>
 		</div>
-	</section>
+	
 		<!-- Links -->
 		<section class="wrapper style1 align-center">
 
